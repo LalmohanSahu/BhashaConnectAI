@@ -34,7 +34,7 @@ function App() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:8000/tts",
+        "https://backend-gamma-wine-99.vercel.app/tts",
         {
           method: "POST",
           headers: {
@@ -88,7 +88,7 @@ function App() {
   async function translateText(text) {
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/translate",
+       "https://backend-gamma-wine-99.vercel.app/translate",
         {
           method: "POST",
           headers: {
