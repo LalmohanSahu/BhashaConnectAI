@@ -27,11 +27,17 @@ app = FastAPI(
 )
 
 # CORS configuration
-allow_origins=[
-    "http://localhost:5173",
-    "https://bhasha-connect-ai.vercel.app",
-    "https://bhashaconnect-ai-app.vercel.app"
-],
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://bhasha-connect-ai.vercel.app",
+        "https://bhashaconnect-ai-app.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Request models
 class TranslationRequest(BaseModel):
